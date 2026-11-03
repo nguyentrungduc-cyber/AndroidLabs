@@ -10,7 +10,8 @@ Ngôn ngữ: **Kotlin** | Min SDK: **24** | Target SDK: **34**
 | Lab | Chủ đề | Trạng thái |
 |-----|--------|------------|
 | [Lab 01.2](./Lab01_2) | Các layout cơ bản (LinearLayout, RelativeLayout, ConstraintLayout) | ✅ Hoàn thành |
-| [Lab 02](./Lab02) | ListView, RecyclerView, CustomAdapter, GridView, Spinner | ✅ Hoàn thành |
+| [Lab 02](./Lab02) | ListView, RecyclerView, CustomAdapter (GridView + Spinner chưa làm) | 🚧 Còn Lab 5 |
+| [Lab 03](./Lab03) | Broadcast Receiver (SMS, cắm/rút sạc, trả lời khẩn cấp) | 🚧 Đang làm (Bài 4 còn TODO) |
 
 ---
 
