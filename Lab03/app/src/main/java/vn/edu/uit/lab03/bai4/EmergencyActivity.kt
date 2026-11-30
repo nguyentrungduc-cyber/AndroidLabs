@@ -51,10 +51,11 @@ class EmergencyActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bai4)
 
-        findViewsByIds()
-        initVariables()
-        handleOnClickListener()
+        findViewsByIds() // Ánh xạ các nút bấm, ListView, Switch từ XML
+        initVariables() // Khởi tạo Adapter, đọc SharedPreferences
+        handleOnClickListener() // // Gán sự kiện click nút bấm
 
+        // Xin đồng thời 2 quyền nguy hiểm: RECEIVE_SMS và SEND_SMS
         requestPermissions.launch(
             arrayOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.SEND_SMS)
         )
@@ -81,15 +82,24 @@ class EmergencyActivity : AppCompatActivity() {
 
         initBroadcastReceiver()
 
-        // TODO (đề yêu cầu SV tự làm): lấy danh sách SĐT từ Intent đã start Activity
-        //  (trường hợp app đang tắt) rồi gọi processReceiveAddresses(...) để xử lý.
+        // Lấy danh sách SĐT từ Intent nếu Activity được mở khi app đang tắt
+        intent.getStringArrayListExtra(SmsReceiver.SMS_MESSAGE_ADDRESS_KEY)?.let { addresses ->
+            processReceiveAddresses(addresses)
+        }
     }
 
     private fun initBroadcastReceiver() {
+        // 1. Tạo một đối tượng BroadcastReceiver vô danh (Anonymous Object)
         broadcastReceiver = object : BroadcastReceiver() {
+
+            // 2. Hàm này sẽ TỰ ĐỘNG CHẠY khi SmsReceiver chuyển tiếp dữ liệu qua
             override fun onReceive(context: Context, intent: Intent) {
+
+                // 3. Rút mảng chứa các Số điện thoại (addresses) ra khỏi intent
                 val addresses =
                     intent.getStringArrayListExtra(SmsReceiver.SMS_MESSAGE_ADDRESS_KEY) ?: return
+
+                // 4. Truyền mảng SĐT này cho hàm processReceiveAddresses() để hiển thị lên ListView
                 processReceiveAddresses(addresses)
             }
         }
@@ -97,13 +107,27 @@ class EmergencyActivity : AppCompatActivity() {
 
     /** Cập nhật ListView; nếu bật Auto Response thì trả lời luôn. */
     fun processReceiveAddresses(addresses: ArrayList<String>) {
+        // 1. Vòng lặp duyệt qua từng số điện thoại trong mảng addresses được truyền tới
         for (address in addresses) {
+
+            // 2. Kiểm tra xem SĐT này đã có trong danh sách hiển thị (requesters) chưa
+            //    (Dấu ! nghĩa là "chưa có" -> Tránh bị thêm trùng lặp 1 SĐT nhiều lần)
             if (!requesters.contains(address)) {
+
+                // 3. Sử dụng ổ khóa đồng bộ luồng (Thread Lock)
+                //    Đảm bảo việc thêm SĐT không bị xung đột khi có nhiều tin nhắn đến cùng lúc
                 reentrantLock.withLock {
+
+                    // 4. Thêm SĐT mới vào mảng requesters
                     requesters.add(address)
+
+                    // 5. Báo cho ListView biết dữ liệu đã thay đổi để vẽ SĐT mới lên màn hình
                     adapter.notifyDataSetChanged()
                 }
             }
+
+            // 6. Kiểm tra xem công tắc "Auto Response" trên giao diện có đang BẬT không
+            //    Nếu BẬT: Tự động gọi respond(true) để gửi SMS trả lời an toàn và xóa SĐT đó khỏi ListView
             if (swAutoResponse.isChecked) respond(true)
         }
     }
@@ -163,6 +187,14 @@ class EmergencyActivity : AppCompatActivity() {
             IntentFilter(SmsReceiver.SMS_FORWARD_BROADCAST_RECEIVER),
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        intent.getStringArrayListExtra(SmsReceiver.SMS_MESSAGE_ADDRESS_KEY)?.let { addresses ->
+            processReceiveAddresses(addresses)
+        }
     }
 
     override fun onStop() {

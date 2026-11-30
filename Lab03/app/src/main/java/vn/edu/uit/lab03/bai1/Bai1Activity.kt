@@ -18,7 +18,12 @@ import vn.edu.uit.lab03.R
 /** Bài 1: BroadcastReceiver đăng ký bằng code → chỉ nghe được khi Activity còn hiển thị. */
 class Bai1Activity : AppCompatActivity() {
 
+    // Đóng vai trò lắng nghe sự kiện từ hệ thống Android
+    // Bài 1 sử dụng cơ chế Dynamic BroadcastReceiver can bien de goi onStart() và huy o onStop()
+    // Tránh rò rỉ bộ nhớ (Memory Leak)
     private var broadcastReceiver: BroadcastReceiver? = null
+
+    // Chỉ nghe duy nhất sự kiện có tin nhắn SMS mới đến.
     private lateinit var filter: IntentFilter
 
     // RECEIVE_SMS là quyền nguy hiểm → phải xin lúc chạy (thay cho bước bật tay trong Settings)

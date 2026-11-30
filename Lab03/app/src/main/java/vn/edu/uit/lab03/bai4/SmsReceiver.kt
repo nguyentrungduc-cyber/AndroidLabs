@@ -9,7 +9,9 @@ import android.telephony.SmsMessage
 class SmsReceiver : BroadcastReceiver() {
 
     companion object {
+        // Tên sự kiện Broadcast nội bộ dùng để gửi dữ liệu từ SmsReceiver tới EmergencyActivity khi Activity đang mở.
         const val SMS_FORWARD_BROADCAST_RECEIVER = "sms_forward_broadcast_receiver"
+        // Tên "Khóa" (Key) để đóng gói mảng danh sách số điện thoại (SĐT) vào Intent.
         const val SMS_MESSAGE_ADDRESS_KEY = "sms_messages_key"
     }
 
@@ -17,8 +19,13 @@ class SmsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val queryString = "are you ok?"
 
+        // Lấy Bundle chứa dữ liệu tin nhắn do hệ thống Android gửi kèm khi có SMS tới.
         val bundle = intent.extras ?: return
+
+        // Định dạng của SMS
         val format = bundle.getString("format")
+
+        // Mảng chứa các gói dữ liệu thô của tin nhắn SMS
         val pdus = bundle.get("pdus") as? Array<*> ?: return
 
         // Lập danh sách SĐT đã gửi tin có chứa keyword
@@ -32,9 +39,12 @@ class SmsReceiver : BroadcastReceiver() {
 
         if (addresses.isNotEmpty()) {
             if (!EmergencyActivity.isRunning) {
-                // TODO (đề yêu cầu SV tự làm): MainActivity đã bị Stop/Destroy
-                //  → start lại EmergencyActivity và truyền `addresses` qua Intent.
-                //  Gợi ý: Intent mới + 2 flag CLEAR_TOP, NEW_TASK + putStringArrayListExtra(...)
+                // Start lại EmergencyActivity và truyền danh sách SĐT qua Intent
+                val newIntent = Intent(context, EmergencyActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                    putStringArrayListExtra(SMS_MESSAGE_ADDRESS_KEY, addresses)
+                }
+                context.startActivity(newIntent)
             } else {
                 // Activity đang chạy → forward danh sách cho receiver thứ 2 (đăng ký bằng code)
                 val forward = Intent(SMS_FORWARD_BROADCAST_RECEIVER).apply {
