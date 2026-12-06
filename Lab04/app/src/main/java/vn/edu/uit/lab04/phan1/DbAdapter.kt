@@ -7,7 +7,6 @@ import android.database.sqlite.SQLiteDatabase
 
 /** Xử lý các thao tác với CSDL: mở/đóng, thêm, xóa, lấy user. */
 class DbAdapter(private val context: Context) {
-
     companion object {
         const val KEY_ID = "_id"
         const val KEY_NAME = "name"
@@ -16,7 +15,7 @@ class DbAdapter(private val context: Context) {
         private const val DATABASE_VERSION = 2
     }
 
-    private var dbHelper: DatabaseHelper? = null
+    private var dbHelper: DatabaseHelper? = null // Khai báo tham chếu đến DatabaseHelper
     private var sqLiteDatabase: SQLiteDatabase? = null
 
     fun open(): DbAdapter {
