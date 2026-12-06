@@ -27,6 +27,16 @@
             android:exported="false"
             android:label="Phần 2 – qlsv.db" />
 
+        <!-- Phần 3 (nâng cao): quản lý sinh viên – RecyclerView + CardView + SQLite -->
+        <activity
+            android:name=".students.StudentListActivity"
+            android:exported="false"
+            android:label="Quản lý sinh viên" />
+        <activity
+            android:name=".students.StudentDetailActivity"
+            android:exported="false"
+            android:label="Chi tiết sinh viên" />
+
         <!-- Phần 4: Room Database (Java) -->
         <activity
             android:name=".phan4.RoomActivity"

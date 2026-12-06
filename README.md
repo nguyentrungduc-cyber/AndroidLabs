@@ -12,7 +12,7 @@ Ngôn ngữ: **Kotlin** | Min SDK: **24** | Target SDK: **34**
 | [Lab 01.2](./Lab01_2) | Các layout cơ bản (LinearLayout, RelativeLayout, ConstraintLayout) | ✅ Hoàn thành |
 | [Lab 02](./Lab02) | ListView, RecyclerView, CustomAdapter (GridView + Spinner chưa làm) | 🚧 Còn Lab 5 |
 | [Lab 03](./Lab03) | Broadcast Receiver (SMS, cắm/rút sạc, trả lời khẩn cấp) | ✅ Hoàn thành |
-| [Lab 04](./Lab04) | SQLite (SQLiteOpenHelper, DB có sẵn trong assets) & Room | 🚧 Còn bài nâng cao (Phần 3) |
+| [Lab 04](./Lab04) | SQLite (SQLiteOpenHelper, DB có sẵn trong assets) & Room | ✅ Hoàn thành |
 
 ---
 
