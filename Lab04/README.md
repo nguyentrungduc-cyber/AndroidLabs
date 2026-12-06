@@ -28,17 +28,15 @@ app/src/main/
 | Phần | Nội dung | Trạng thái |
 |------|----------|------------|
 | 1.1 | SQLiteOpenHelper + DbAdapter → ListView | ✅ |
-| 1.2 | Quản lý Contact (CRUD + ListView + long click xóa) | ⏳ TODO |
+| 1.2 | Quản lý Contact (CRUD + ListView + long click xóa) | ✅ |
 | 2 | CSDL có sẵn trong assets (`qlsv.db`) | ✅ |
 | 2.3 / 3 | Quản lý sinh viên: RecyclerView + CardView + SQLite (bài nâng cao) | ⏳ chưa làm |
-| 4 | Room: Entity, DAO, Database, LiveData | ✅ khung theo PDF, còn TODO hiển thị kết quả |
+| 4 | Room: Entity, DAO, Database, LiveData → hiển thị lên ListView | ✅ |
 
-## TODO theo đề (SV tự làm)
+## Còn lại
 
-1. `DatabaseHandler.kt`: viết `addContact`, `getContact`, `getAllContacts`, `updateContact`, `deleteContact`.
-2. `ContactActivity.kt`: hiện list Contact ra ListView; long click để xóa khỏi DB.
-3. `RoomActivity.java`: đổ `contacts` (LiveData) lên danh sách để hiển thị kết quả.
-4. Bài nâng cao (mục 2.3 / Phần 3): quản lý sinh viên với RecyclerView + CardView + SQLite.
+- Bài nâng cao (mục 2.3 / Phần 3): quản lý sinh viên với RecyclerView + CardView + SQLite
+  (thêm bằng Dialog/Activity, nhấn vào xem chi tiết, sửa, xóa).
 
 ## Lưu ý
 
