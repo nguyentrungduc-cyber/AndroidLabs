@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="margin_base">5dp</dimen>
+    <dimen name="margin_basex2">10dp</dimen>
+</resources>
