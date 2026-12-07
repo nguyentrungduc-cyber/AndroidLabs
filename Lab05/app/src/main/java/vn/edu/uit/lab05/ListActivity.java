@@ -7,6 +7,7 @@ import android.transition.TransitionManager;
 import android.view.*;
 import android.widget.*;
 import androidx.recyclerview.widget.*;
+import androidx.recyclerview.widget.ListAdapter;
 import java.util.*;
 
 public class ListActivity extends Screen {
